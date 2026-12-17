@@ -192,6 +192,10 @@ All tasks return a standardized dictionary containing NumPy arrays:
 > loss = ((Y_hat - Y) ** 2)[mask].mean()  # e.g. MSE computed on unmasked indices only
 > ```
 
+> 📈 **Forecasting tasks (`sinus_forecasting`, `chaotic_forecasting`)**: the splits are built cumulatively along the time axis, so that the model can be warmed up on the past before predicting the future:
+> - `X_valid` contains the **train + valid** portions of the signal. `Y_valid` is set to `-100` over the train portion: predictions are evaluated **only on the valid portion**.
+> - `X_test` contains the **train + valid + test** portions of the signal. `Y_test` is set to `-100` over the train and valid portions: predictions are evaluated **only on the test portion**.
+
 ## 🎨 Example: Complete Evaluation Pipeline
 
 ```python
