@@ -185,6 +185,13 @@ All tasks return a standardized dictionary containing NumPy arrays:
 }
 ```
 
+> ⚠️ **Masking flag (`-100`)**: the target arrays (`Y_train`, `Y_valid`, `Y_test`) may contain the value `-100`. This flag marks time steps (or outputs) that are **masked**: no prediction is expected there, and they must be **excluded from the loss and from the error computation**. Only the indices where `Y != -100` are taken into account.
+>
+> ```python
+> mask = (Y != -100)
+> loss = ((Y_hat - Y) ** 2)[mask].mean()  # e.g. MSE computed on unmasked indices only
+> ```
+
 ## 🎨 Example: Complete Evaluation Pipeline
 
 ```python
@@ -237,6 +244,8 @@ The evaluation metrics automatically adapt based on the task category:
 - **Multi-class classification tasks**: Label-based error rate (1 - label-based accuracy)
 
 *Lower scores indicate better performance across all tasks.*
+
+*All metrics ignore masked indices: positions where the target `Y` equals `-100` are not included in the error computation.*
 
 ## 📄 License
 
