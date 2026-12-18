@@ -678,13 +678,14 @@ def generate_associative_recall(n_train=1000, n_valid=200, n_test=200, sequence_
 
     Parameters:
     - sequence_length (int): Length of the sequence
-    - num_pairs (int): Number of key-value pairs (distinct keys, values drawn with replacement)
+    - num_pairs (int): Number of key-value pairs (distinct keys and distinct values, so that no value can be
+      guessed from its frequency in the sequence)
     - n_symbols (int): Size of the vocabulary (keys + values + PAD + SEP)
     - num_queries (int, optional): Number of queries per sequence (distinct keys). Default: num_pairs.
 
     Example (n_symbols=8: keys 0-2, values 3-5, PAD=6, SEP=7):
-        input : 2 4 0 3 1 4 7 6 0 6 6 2 6 1 6 6
-        target: value 3 at t=8, 4 at t=11, 4 at t=13, masked (-100) elsewhere
+        input : 2 4 0 3 1 5 7 6 0 6 6 2 6 1 6 6
+        target: value 3 at t=8, 4 at t=11, 5 at t=13, masked (-100) elsewhere
     """
     rng = np.random.default_rng(seed)
 
@@ -694,7 +695,7 @@ def generate_associative_recall(n_train=1000, n_valid=200, n_test=200, sequence_
     n_values = n_symbols - 2 - n_keys
     num_queries = num_pairs if num_queries is None else num_queries
 
-    if n_keys < num_pairs or n_values < 1:
+    if n_keys < num_pairs or n_values < num_pairs:
         raise ValueError(f"n_symbols={n_symbols} too small: at least {2 * num_pairs + 2} needed for {num_pairs} pairs.")
     if num_queries > num_pairs:
         raise ValueError(f"num_queries={num_queries} must be <= num_pairs={num_pairs}.")
@@ -705,7 +706,7 @@ def generate_associative_recall(n_train=1000, n_valid=200, n_test=200, sequence_
     def generate_one_sample():
         tokens = np.full(sequence_length, PAD, dtype=np.int64)
         keys = rng.choice(n_keys, size=num_pairs, replace=False)
-        values = n_keys + rng.integers(0, n_values, size=num_pairs)
+        values = n_keys + rng.choice(n_values, size=num_pairs, replace=False)
 
         # 1. Key-value pairs, then the separator
         tokens[0:2 * num_pairs:2] = keys
