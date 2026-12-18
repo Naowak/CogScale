@@ -96,7 +96,7 @@ Memorize only a specific subset of marked tokens amidst distractions and output 
 <img src="https://raw.githubusercontent.com/Naowak/cogscale/main/images/selective_copy.svg" alt="Selective Copy" width="600"/>
 
 #### `associative_recall`:
-Memorize a sequence of key-value pairs and retrieve the correct value when queried with a seen key.
+Memorize a sequence of key-value pairs, then, after a separator, output the value of each key queried in a padded region (several queries per sequence, in the spirit of MQAR). Keys and values come from disjoint vocabularies and the padding holds no key or value. Only the query timesteps are evaluated.
 
 <img src="https://raw.githubusercontent.com/Naowak/cogscale/main/images/associative_recall.svg" alt="Associative Recall" width="600"/>
 

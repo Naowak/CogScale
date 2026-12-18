@@ -664,52 +664,67 @@ def generate_csl(n_train=1000, n_valid=200, n_test=200, objects=None, colors=Non
     rng = np.random.default_rng(seed)
     return _generate_train_test_samples(n_train, n_valid, n_test, generate_one_sample, category='multi_classification')
 
-def generate_associative_recall(n_train=1000, n_valid=200, n_test=200, sequence_length=16, num_pairs=4, n_symbols=16, seed=None):
+def generate_associative_recall(n_train=1000, n_valid=200, n_test=200, sequence_length=16, num_pairs=4, n_symbols=16, num_queries=None, seed=None):
     """
     [Multi sequence]
-    Associative recall task. The model must memorize key-value pairs 
-    and recall the value associated with a specific query key.
+    Associative recall task (multi-query, in the spirit of MQAR, Arora et al. 2023).
+    The sequence starts with `num_pairs` key-value pairs, followed by a separator. The rest of the sequence
+    is padding in which `num_queries` keys of the pairs are shown again at random positions. At each query,
+    the model must output the value associated with that key. Only the query timesteps are evaluated.
+
+    Vocabulary (n_symbols tokens): keys [0, n_keys), values [n_keys, n_symbols - 2), PAD = n_symbols - 2,
+    SEP = n_symbols - 1, with n_keys = (n_symbols - 2) // 2. Keys and values never share a token, and the
+    padding never contains a key or a value, so a key in the query region is always a query.
+
+    Parameters:
+    - sequence_length (int): Length of the sequence
+    - num_pairs (int): Number of key-value pairs (distinct keys, values drawn with replacement)
+    - n_symbols (int): Size of the vocabulary (keys + values + PAD + SEP)
+    - num_queries (int, optional): Number of queries per sequence (distinct keys). Default: num_pairs.
+
+    Example (n_symbols=8: keys 0-2, values 3-5, PAD=6, SEP=7):
+        input : 2 4 0 3 1 4 7 6 0 6 6 2 6 1 6 6
+        target: value 3 at t=8, 4 at t=11, 4 at t=13, masked (-100) elsewhere
     """
     rng = np.random.default_rng(seed)
-    
+
     SEP = n_symbols - 1
     PAD = n_symbols - 2
-    vocab_kv = n_symbols - 2
-    
-    min_len = 2 * num_pairs + 2
-    if sequence_length < min_len:
-        raise ValueError(f"sequence_length={sequence_length} trop court. Minimum requis : {min_len}.")
-    if vocab_kv < num_pairs:
-        raise ValueError(f"n_symbols={n_symbols} insuffisant. Requis : {num_pairs + 2}.")
-        
+    n_keys = (n_symbols - 2) // 2
+    n_values = n_symbols - 2 - n_keys
+    num_queries = num_pairs if num_queries is None else num_queries
+
+    if n_keys < num_pairs or n_values < 1:
+        raise ValueError(f"n_symbols={n_symbols} too small: at least {2 * num_pairs + 2} needed for {num_pairs} pairs.")
+    if num_queries > num_pairs:
+        raise ValueError(f"num_queries={num_queries} must be <= num_pairs={num_pairs}.")
+    n_query_slots = sequence_length - 2 * num_pairs - 1
+    if n_query_slots < num_queries:
+        raise ValueError(f"sequence_length={sequence_length} too short: at least {2 * num_pairs + 1 + num_queries} needed.")
+
     def generate_one_sample():
         tokens = np.full(sequence_length, PAD, dtype=np.int64)
-        keys = rng.choice(vocab_kv, size=num_pairs, replace=False)
-        values = rng.integers(0, vocab_kv, size=num_pairs)
-        
-        # 1. Remplissage des paires
-        for i, (k, v) in enumerate(zip(keys, values)):
-            tokens[2 * i] = k
-            tokens[2 * i + 1] = v
-            
-        # 2. Distracteurs
-        n_distract = sequence_length - 2 * num_pairs - 2
-        if n_distract > 0:
-            tokens[2 * num_pairs : 2 * num_pairs + n_distract] = rng.integers(0, vocab_kv, size=n_distract)
-            
-        # 3. SEP + Requête
-        tokens[-2] = SEP
-        query_idx = rng.integers(0, num_pairs)
-        tokens[-1] = keys[query_idx]
-        
-        # 4. Encodage One-hot de l'entrée
+        keys = rng.choice(n_keys, size=num_pairs, replace=False)
+        values = n_keys + rng.integers(0, n_values, size=num_pairs)
+
+        # 1. Key-value pairs, then the separator
+        tokens[0:2 * num_pairs:2] = keys
+        tokens[1:2 * num_pairs:2] = values
+        tokens[2 * num_pairs] = SEP
+
+        # 2. Queries: distinct keys of the pairs, at random positions of the padded region
+        start = 2 * num_pairs + 1
+        q_pos = start + np.sort(rng.choice(n_query_slots, size=num_queries, replace=False))
+        q_idx = rng.choice(num_pairs, size=num_queries, replace=False)
+        tokens[q_pos] = keys[q_idx]
+
+        # 3. One-hot input
         input_seq = np.eye(n_symbols)[tokens]
-        
-        # 5. Création de la cible (uniquement valide à la fin, reste masqué avec -100.0)
+
+        # 4. Target: the value of the queried key at each query timestep, -100 (masked) elsewhere
         target_seq = np.full((sequence_length, n_symbols), -100.0)
-        target_value = values[query_idx]
-        target_seq[-1, target_value] = 1
-        
+        target_seq[q_pos] = np.eye(n_symbols)[values[q_idx]]
+
         return input_seq, target_seq
 
     return _generate_train_test_samples(n_train, n_valid, n_test, generate_one_sample, category='classification')
