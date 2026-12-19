@@ -70,7 +70,7 @@ cogscale_small = {
     'associative_recall': {
         'fct': generate_associative_recall,
         'category': 'classification',
-        'params': {"n_train": 1000, "n_valid": 20, "n_test": 100, "sequence_length": 16, "num_pairs": 3, "n_symbols": 8, "num_queries": 3},
+        'params': {"n_train": 1000, "n_valid": 20, "n_test": 100, "sequence_length": 16, "num_pairs": 3, "n_symbols": 16, "num_queries": 3},
     },
     'induction_heads': {
         'fct': generate_induction_heads,
