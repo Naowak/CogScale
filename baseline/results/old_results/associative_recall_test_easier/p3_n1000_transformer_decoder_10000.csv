@@ -1,0 +1,11 @@
+Model,Task,Difficulty,Target_Params,Actual_Params,LR,Seed,Category,Best_Val_Score,Test_Score
+TRANSFORMER_DECODER,associative_recall,medium,10000,8890,0.001,0,classification,0.6699999999999999,0.669
+TRANSFORMER_DECODER,associative_recall,medium,10000,8890,0.001,1,classification,0.0,0.0006666666666667043
+TRANSFORMER_DECODER,associative_recall,medium,10000,8890,0.001,2,classification,0.0,0.0016666666666667052
+TRANSFORMER_DECODER,associative_recall,medium,10000,8890,0.001,3,classification,0.655,0.6723333333333333
+TRANSFORMER_DECODER,associative_recall,medium,10000,8890,0.001,4,classification,0.0,0.0010000000000000009
+TRANSFORMER_DECODER,associative_recall,medium,10000,8890,0.003,0,classification,0.0,0.0
+TRANSFORMER_DECODER,associative_recall,medium,10000,8890,0.003,1,classification,0.0,0.0
+TRANSFORMER_DECODER,associative_recall,medium,10000,8890,0.003,2,classification,0.0,0.0
+TRANSFORMER_DECODER,associative_recall,medium,10000,8890,0.003,3,classification,0.0,0.0
+TRANSFORMER_DECODER,associative_recall,medium,10000,8890,0.003,4,classification,0.0,0.0

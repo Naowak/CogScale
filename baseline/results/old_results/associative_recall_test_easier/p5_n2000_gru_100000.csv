@@ -1,0 +1,11 @@
+Model,Task,Difficulty,Target_Params,Actual_Params,LR,Seed,Category,Best_Val_Score,Test_Score
+GRU,associative_recall,medium,100000,99709,0.001,0,classification,0.783,0.8014
+GRU,associative_recall,medium,100000,99709,0.001,1,classification,0.788,0.7894
+GRU,associative_recall,medium,100000,99709,0.001,2,classification,0.77,0.8082
+GRU,associative_recall,medium,100000,99709,0.001,3,classification,0.782,0.8092
+GRU,associative_recall,medium,100000,99709,0.001,4,classification,0.785,0.8062
+GRU,associative_recall,medium,100000,99709,0.003,0,classification,0.56,0.5464
+GRU,associative_recall,medium,100000,99709,0.003,1,classification,0.783,0.8008
+GRU,associative_recall,medium,100000,99709,0.003,2,classification,0.475,0.4828
+GRU,associative_recall,medium,100000,99709,0.003,3,classification,0.788,0.7986
+GRU,associative_recall,medium,100000,99709,0.003,4,classification,0.363,0.36419999999999997
