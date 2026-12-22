@@ -143,16 +143,16 @@
    random.explore_top: ```{'N': 1000, 'lr': 0.13238624931211426, 'sr': 0.6178704110274286, 'input_scaling': 0.0005929331908676283, 'score': 0.3856857142857143}```
 
 **associative_recall.small.N100**
-   random.explore_top: ```{'N': 100, 'lr': 0.13708466782680198, 'sr': 22.277097511121315, 'input_scaling': 12.824718051273495, 'score': 0.921}```
+   random.explore_top: ```{'N': 100, 'lr': 0.049878142688285575, 'sr': 0.0012710981826428453, 'input_scaling': 0.08144583419896168, 'score': 0.499}```
 
 **associative_recall.small.N1000**
-   random.explore_top: ```{'N': 1000, 'lr': 0.554889074638807, 'sr': 63.36373538619895, 'input_scaling': 0.11314689214469774, 'score': 0.9289999999999999}```
+   random.explore_top: ```{'N': 1000, 'lr': 0.07471423148205934, 'sr': 0.00021826528517635216, 'input_scaling': 1.5709771349849495, 'score': 0.501}```
 
 **associative_recall.medium.N100**
-   random.explore_top: ```{'N': 100, 'lr': 0.02104452576350578, 'sr': 4.25908903310634e-05, 'input_scaling': 2.3396455565371066, 'score': 0.9215}```
+   random.explore_top: ```{'N': 100, 'lr': 0.007050671269330006, 'sr': 0.07066829284448055, 'input_scaling': 4.075132372298616, 'score': 0.7501749999999999}```
 
 **associative_recall.medium.N1000**
-   random.explore_top: ```{'N': 1000, 'lr': 0.012043408378610405, 'sr': 0.0020920822899571103, 'input_scaling': 12.390206096328532, 'score': 0.8764}```
+   random.explore_top: ```{'N': 1000, 'lr': 0.1174672006482551, 'sr': 0.023547313979848154, 'input_scaling': 186.14956441849728, 'score': 0.7500500000000001}```
 
 **induction_heads.small.N100**
    random.explore_top: ```{'N': 100, 'lr': 0.3004096374122849, 'sr': 0.455746407467713, 'input_scaling': 0.5109110191359094, 'score': 0.49568421052631584}```
