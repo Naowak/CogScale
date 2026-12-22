@@ -29,81 +29,71 @@
 
   <!-- LEFT LABELS -->
   <text x="240" y="155" class="label-main-assoc">Input Sequence</text>
-  <text x="240" y="190" class="label-sub-assoc">X (Keys, Values, Query)</text>
+  <text x="240" y="190" class="label-sub-assoc">X (Pairs, Queries)</text>
   <text x="240" y="325" class="label-main-assoc">Target Sequence</text>
-  <text x="240" y="360" class="label-sub-assoc">Y (Recalled Value)</text>
+  <text x="240" y="360" class="label-sub-assoc">Y (Recalled Values)</text>
 
   <!-- TOP ANNOTATIONS -->
-  <path d="M 280 100 L 280 85 L 615 85 L 615 100" fill="none" stroke="#212E53" stroke-width="4" stroke-linejoin="round" />
-  <text x="432" y="75" class="annotation-assoc">Key-Value Pairs</text>
-  
-  <path d="M 820 100 L 820 85 L 890 85 L 890 100" fill="none" stroke="#212E53" stroke-width="4" stroke-linejoin="round" />
-  <text x="855" y="75" class="annotation-assoc">Trigger</text>
-  
-  <path d="M 910 100 L 910 85 L 980 85 L 980 100" fill="none" stroke="#212E53" stroke-width="4" stroke-linejoin="round" />
-  <text x="945" y="75" class="annotation-assoc">Query</text>
+  <path d="M 280 100 L 280 85 L 620 85 L 620 100" fill="none" stroke="#212E53" stroke-width="4" stroke-linejoin="round" />
+  <text x="450" y="75" class="annotation-assoc">Key-Value Pairs</text>
 
-  <!-- MATCHING ARC (Top) -->
-  <path d="M 495 215 Q 720 240 945 215" class="match-arc-assoc" />
+  <path d="M 640 100 L 640 85 L 710 85 L 710 100" fill="none" stroke="#212E53" stroke-width="4" stroke-linejoin="round" />
+  <text x="675" y="75" class="annotation-assoc">Trigger</text>
+
+  <path d="M 730 100 L 730 85 L 980 85 L 980 100" fill="none" stroke="#212E53" stroke-width="4" stroke-linejoin="round" />
+  <text x="855" y="75" class="annotation-assoc">Queries (random positions)</text>
+
+  <!-- MATCHING ARCS (key in the pairs = queried key) -->
+  <path d="M 495 215 Q 630 238 765 215" class="match-arc-assoc" />
+  <path d="M 315 215 Q 630 262 945 215" class="match-arc-assoc" />
 
   <!-- INPUT SEQUENCE (X) -->
   <g transform="translate(0, 130)">
-    <!-- Key 1: A -->
     <rect x="280" y="0" width="70" height="70" fill="#8CACD3" stroke="#7798C0" class="box-assoc" />
     <text x="315" y="46" class="symbol-text-assoc">A</text>
-    
-    <!-- Val 1: B -->
     <rect x="370" y="0" width="70" height="70" fill="#EBACA2" stroke="#D6978D" class="box-assoc" />
     <text x="405" y="46" class="symbol-text-assoc">B</text>
-
-    <!-- Key 2: C -->
     <rect x="460" y="0" width="70" height="70" fill="#BED3C3" stroke="#A8C0AD" class="box-assoc" />
     <text x="495" y="46" class="symbol-text-assoc">C</text>
-    
-    <!-- Val 2: D -->
     <rect x="550" y="0" width="70" height="70" fill="#AFA4CE" stroke="#9C90BD" class="box-assoc" />
     <text x="585" y="46" class="symbol-text-assoc">D</text>
-    
-    <!-- Padding 0 -->
-    <rect x="640" y="0" width="70" height="70" fill="#F4F6F6" stroke="#BDC3C7" class="box-assoc" stroke-dasharray="8 4" />
-    <text x="675" y="46" class="symbol-text-assoc" fill="#8CACD3">0</text>
-    
-    <rect x="730" y="0" width="70" height="70" fill="#F4F6F6" stroke="#BDC3C7" class="box-assoc" stroke-dasharray="8 4" />
-    <text x="765" y="46" class="symbol-text-assoc" fill="#8CACD3">0</text>
-
-    <!-- SEP -->
-    <rect x="820" y="0" width="70" height="70" fill="#ecf29a" stroke="#c9cc88" class="box-assoc" />
-    <text x="855" y="46" class="symbol-text-assoc" fill="#FFFFFF">T</text>
-    
-    <!-- Query Key: C -->
-    <rect x="910" y="0" width="70" height="70" fill="#BED3C3" stroke="#A8C0AD" class="box-assoc" stroke-width="5" />
-    <text x="945" y="46" class="symbol-text-assoc">C</text>
+    <rect x="640" y="0" width="70" height="70" fill="#ecf29a" stroke="#c9cc88" class="box-assoc" />
+    <text x="675" y="46" class="symbol-text-assoc" fill="#FFFFFF">T</text>
+    <rect x="730" y="0" width="70" height="70" fill="#BED3C3" stroke="#A8C0AD" class="box-assoc" stroke-width="5" />
+    <text x="765" y="46" class="symbol-text-assoc">C</text>
+    <rect x="820" y="0" width="70" height="70" fill="#F4F6F6" stroke="#BDC3C7" class="box-assoc" stroke-dasharray="8 4" />
+    <text x="855" y="46" class="symbol-text-assoc" fill="#8CACD3">0</text>
+    <rect x="910" y="0" width="70" height="70" fill="#8CACD3" stroke="#7798C0" class="box-assoc" stroke-width="5" />
+    <text x="945" y="46" class="symbol-text-assoc">A</text>
   </g>
 
   <!-- TARGET SEQUENCE (Y) -->
   <g transform="translate(0, 300)">
-    <!-- 0 (Not evaluated) -->
+    <!-- Not evaluated -->
     <g opacity="0.4">
       <rect x="280" y="0" width="70" height="70" fill="#F4F6F6" stroke="#BDC3C7" class="box-assoc" stroke-dasharray="8 4"/>
       <rect x="370" y="0" width="70" height="70" fill="#F4F6F6" stroke="#BDC3C7" class="box-assoc" stroke-dasharray="8 4"/>
       <rect x="460" y="0" width="70" height="70" fill="#F4F6F6" stroke="#BDC3C7" class="box-assoc" stroke-dasharray="8 4"/>
       <rect x="550" y="0" width="70" height="70" fill="#F4F6F6" stroke="#BDC3C7" class="box-assoc" stroke-dasharray="8 4"/>
       <rect x="640" y="0" width="70" height="70" fill="#F4F6F6" stroke="#BDC3C7" class="box-assoc" stroke-dasharray="8 4"/>
-      <rect x="730" y="0" width="70" height="70" fill="#F4F6F6" stroke="#BDC3C7" class="box-assoc" stroke-dasharray="8 4"/>
       <rect x="820" y="0" width="70" height="70" fill="#F4F6F6" stroke="#BDC3C7" class="box-assoc" stroke-dasharray="8 4"/>
     </g>
 
-    <!-- Recalled Value: D (EVALUATED) -->
-    <rect x="910" y="0" width="70" height="70" fill="#AFA4CE" stroke="#9C90BD" class="box-assoc" stroke-width="5"/>
-    <text x="945" y="46" class="symbol-text-assoc">D</text>
+    <!-- Recalled values (EVALUATED) -->
+    <rect x="730" y="0" width="70" height="70" fill="#AFA4CE" stroke="#9C90BD" class="box-assoc" stroke-width="5" />
+    <text x="765" y="46" class="symbol-text-assoc">D</text>
+    <rect x="910" y="0" width="70" height="70" fill="#EBACA2" stroke="#D6978D" class="box-assoc" stroke-width="5" />
+    <text x="945" y="46" class="symbol-text-assoc">B</text>
   </g>
 
   <!-- CONNECTIONS (Recall mechanism) -->
-  <!-- Value 2 (D) routed to Output -->
-  <path d="M 585 210 C 585 285, 945 220, 945 285" class="connection-assoc" />
+  <path d="M 585 210 C 585 272, 765 228, 765 285" class="connection-assoc" />
+  <path d="M 405 210 C 405 280, 945 222, 945 285" class="connection-assoc" />
 
   <!-- ANNOTATIONS -->
+  <path d="M 730 390 L 730 405 L 800 405 L 800 390" fill="none" stroke="#212E53" stroke-width="4" stroke-linejoin="round" />
   <path d="M 910 390 L 910 405 L 980 405 L 980 390" fill="none" stroke="#212E53" stroke-width="4" stroke-linejoin="round" />
-  <text x="945" y="435" class="annotation-assoc">Evaluation</text>
+  <path d="M 765 405 L 765 418 L 945 418 L 945 405" fill="none" stroke="#212E53" stroke-width="3" stroke-linejoin="round" />
+  <text x="855" y="442" class="annotation-assoc">Evaluation (query timesteps)</text>
 
 </svg>
